@@ -1,10 +1,12 @@
-# Backend Reserva de Canchas - Paralelismo y Concurrencia
+# Reserva de Canchas - Paralelismo y Concurrencia
 
 ## Requisitos previos
 
 * Git.
 * Python 3.14.
 * Docker Desktop instalado y ejecutándose.
+* Node.js 20 o superior
+* pnpm (npm install -g pnpm)
 
 **Nota:** No es necesario instalar PostgreSQL localmente. Docker Compose se encarga de ejecutar el servidor de base de datos dentro de un contenedor.
 
@@ -39,7 +41,7 @@ python -m venv .venv
 ### 4. Instalar las dependencias
 
 ```powershell
-pip install -r requirements.txt
+python -m pip install -r api/requirements.txt
 ```
 
 ### 5. Configurar las variables de entorno
@@ -79,10 +81,10 @@ alembic upgrade head
 
 
 
-### 8. Iniciar FastAPI con Uvicorn
+### 8. Iniciar FastAPI con Uvicorn desde la raiz del proyecto
 
 ```powershell
-python -m uvicorn app.main:app --reload
+python -m uvicorn app.main:app --reload --app-dir api
 ```
 
 ### 9. Probar la API
@@ -91,6 +93,37 @@ python -m uvicorn app.main:app --reload
 * Documentación Swagger: http://127.0.0.1:8000/docs
 * Verificación de conexión a PostgreSQL: http://127.0.0.1:8000/health/db
 * OpenAPI JSON: http://localhost:8000/openapi.json
+
+### 10. Frontend (Next.js)
+
+En otra terminal:
+
+```powershell
+cd client
+pnpm install
+pnpm dev
+```
+
+### Probar Frontend
+
+* El frontend queda disponible en http://localhost:3000
+
+
+### Resumen rápido
+
+Con tres terminales abiertas:
+
+bash
+# Terminal 1: base de datos (desde la raíz)
+docker compose up -d
+
+# Terminal 2: backend (desde la raíz, con .venv activado)
+python -m uvicorn app.main:app --reload --app-dir api
+
+# Terminal 3: frontend
+cd client
+pnpm dev
+
 
 ## Detener los servicios
 
@@ -107,6 +140,7 @@ Para volver a iniciar PostgreSQL:
 ```powershell
 docker compose start
 ```
+
 
 ## Notas importantes a tener en cuenta
 
